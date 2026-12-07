@@ -1,7 +1,13 @@
 # ShabekuriAI Skills
 
-しゃべくりAI の MCP を、Claude・ChatGPT などの AI から正しく使うためのスキル（手順書）です。
-MCP のツールを「どの順番で」「どこで利用者に確認しながら」使うかをまとめています。
+しゃべくりAI の MCP を、Claude・ChatGPT などの AI から使うためのスキル（手順書）です。
+
+| スキル | 内容 |
+|---|---|
+| [shabekuri-ai](skills/shabekuri-ai/SKILL.md) | ツールの正しい使い方。どの順番で呼ぶか、どこで利用者に確認するか、失敗したときにどうするか |
+| [shabekuri-anime-conte](skills/shabekuri-anime-conte/SKILL.md) | アニメ風コント動画の作り方。台本、ポーズ替え、カット割り、背景の描き方、テンプレートの座標 |
+
+`shabekuri-anime-conte` は、ツールの呼び方を `shabekuri-ai` に任せています。**使うときは 2 つとも入れてください。**
 
 > このスキルは MCP の接続そのものは行いません。先にしゃべくりAI の「MCP連携」画面から、使う AI に MCP を接続してください。
 
@@ -9,9 +15,9 @@ MCP のツールを「どの順番で」「どこで利用者に確認しなが�
 
 | パス | 内容 |
 |---|---|
-| [skills/shabekuri-ai/SKILL.md](skills/shabekuri-ai/SKILL.md) | スキル本体。守ること、基本の流れ、やりたいこと別のツール |
-| [skills/shabekuri-ai/references/](skills/shabekuri-ai/references/) | 段階ごとの詳しい手順（動画制作、台本編集、素材の送信、テンプレート管理、再送と失敗時） |
-| [evals/scenarios.md](evals/scenarios.md) | AI が期待どおりにツールを呼ぶかを確かめるシナリオ |
+| [skills/shabekuri-ai/](skills/shabekuri-ai/) | ツールの使い方。`references/` に段階ごとの手順（動画制作、台本編集、素材の送信、テンプレート管理、再送と失敗時） |
+| [skills/shabekuri-anime-conte/](skills/shabekuri-anime-conte/) | アニメ風コントの作り方。`references/` に座標の決まりとテンプレートの例、`scripts/` に背景を描く Python |
+| [evals/](evals/) | AI が期待どおりに動くかを確かめるシナリオ（ツールの呼び方、アニメ風コント） |
 | [tools/shabekuri-mcp-tools.json](tools/shabekuri-mcp-tools.json) | 顧客用 MCP で公開されているツールの一覧（検査に使う） |
 
 対象はしゃべくりAI の MCP 接続（`/mcp/v1/user`）です。
@@ -20,11 +26,11 @@ MCP のツールを「どの順番で」「どこで利用者に確認しなが�
 
 ### Claude（claude.ai・Claude Desktop）
 
-1. このリポジトリの `skills/shabekuri-ai` フォルダーを zip にします。
+1. `skills/` の中のフォルダーを、1 つずつ zip にします。
    ```bash
-   cd skills && zip -r shabekuri-ai.zip shabekuri-ai
+   cd skills && zip -r shabekuri-ai.zip shabekuri-ai && zip -r shabekuri-anime-conte.zip shabekuri-anime-conte
    ```
-2. Claude の「設定」→「機能」→「スキル」から zip をアップロードします。
+2. Claude の「設定」→「機能」→「スキル」から、zip を 1 つずつアップロードします。
 
 ### Claude Code
 
@@ -36,17 +42,24 @@ claude plugin marketplace add dle-inc/ShabekuriAI-Skills
 claude plugin install shabekuri-ai@shabekuri-ai-skills
 ```
 
-または `skills/shabekuri-ai` を `~/.claude/skills/` にコピーします。
+プラグインを入れると、2 つのスキルがどちらも入ります。または `skills/` の中のフォルダーを `~/.claude/skills/` にコピーします。
 
 ### ChatGPT・その他のアプリ
 
-スキル（`SKILL.md`）の読み込みに対応しているアプリでは、`skills/shabekuri-ai` フォルダーをそのまま入れてください。
+スキル（`SKILL.md`）の読み込みに対応しているアプリでは、`skills/` の中のフォルダーをそのまま入れてください。
 
-対応していない場合は、プロジェクト（または GPT）に `SKILL.md` と `references/` のファイルを添付し、指示に次の 1 文を入れてください。
+対応していない場合は、プロジェクト（または GPT）に各スキルの `SKILL.md`・`references/`・`scripts/` のファイルを添付し、指示に次の文を入れてください。添付すると `SKILL.md` の名前が重なるので、`shabekuri-ai_SKILL.md` のように名前を変えてから添付します。
 
 ```text
-しゃべくりAI のツールを使うときは、添付の SKILL.md の手順に従い、必要に応じて references/ のファイルを読んでください。
+しゃべくりAI のツールを使うときは、添付の shabekuri-ai_SKILL.md の手順に従ってください。
+アニメ風の動画を作るときは、shabekuri-anime-conte_SKILL.md にも従ってください。
+必要に応じて references/ のファイルを読んでください。
 ```
+
+## 組織ごとの情報
+
+キャラクターの ID、ポーズの ID、配置の実績値など、特定の組織でしか意味の無い情報はこのリポジトリに入れません。
+AI は毎回 `list_characters`・`list_character_poses` で取得します。決まった配役や配置を使いたい場合は、別のファイルにまとめて、各アプリのプロジェクトなどに添付してください。
 
 ## 更新のしかた
 
@@ -61,7 +74,7 @@ claude plugin install shabekuri-ai@shabekuri-ai-skills
    ```bash
    python3 -m unittest discover -s tests -v
    ```
-4. [evals/scenarios.md](evals/scenarios.md) のシナリオを実際のアプリで試し、結果を記録する
+4. [evals/](evals/) のシナリオを実際のアプリで試し、結果を記録する
 
 検査では、スキルに書いたツール名がすべて公開されているかと、`SKILL.md` の frontmatter（`name`・`description`）が正しいかを確かめます。
 

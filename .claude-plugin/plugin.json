@@ -1,6 +1,6 @@
 {
   "name": "shabekuri-ai",
-  "description": "しゃべくりAI の MCP で動画を作る・直す・書き出すための手順書",
+  "description": "しゃべくりAI の MCP で動画を作る・直す・書き出すための手順書と、アニメ風コント動画の作り方",
   "version": "0.1.0",
   "author": { "name": "DLE" },
   "license": "MIT",

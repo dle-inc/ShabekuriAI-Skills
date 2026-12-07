@@ -1,0 +1,8 @@
+{
+  "name": "shabekuri-ai",
+  "description": "しゃべくりAI の MCP で動画を作る・直す・書き出すための手順書",
+  "version": "0.1.0",
+  "author": { "name": "DLE" },
+  "license": "MIT",
+  "repository": "https://github.com/dle-inc/ShabekuriAI-Skills"
+}

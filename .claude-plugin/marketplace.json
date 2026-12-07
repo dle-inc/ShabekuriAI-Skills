@@ -1,0 +1,14 @@
+{
+  "name": "shabekuri-ai-skills",
+  "description": "しゃべくりAI の MCP を正しく使うためのスキル集",
+  "owner": {
+    "name": "DLE"
+  },
+  "plugins": [
+    {
+      "name": "shabekuri-ai",
+      "source": "./",
+      "description": "しゃべくりAI の MCP で動画を作る・直す・書き出すための手順書"
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "source": "しゃべくりAI 顧客用 MCP の公開ツールと、ローカル proxy 接続でだけ使える送信ツール",
+  "tools": [
+    {
+      "name": "get_creation_readiness",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "list_characters",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "get_character",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "list_character_poses",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "list_templates",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "get_template",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "list_manageable_templates",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "get_manageable_template",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "prepare_template_create",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "prepare_template_update",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "confirm_template_upload",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "archive_template",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "list_bgms",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "get_bgm",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "create_project",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "get_project",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "update_project",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "add_section",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "get_section",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "update_section_template",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "apply_section_cuts",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "split_section",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "delete_section",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "add_block",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "check_ng_words",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "create_script_blocks",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "update_speech",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "update_subtitle",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "update_block_speaker",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "update_block_asset",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "update_slot_asset",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "reorder_blocks",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "delete_blocks",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "list_project_media",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "prepare_project_media_upload",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "open_image_upload",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "upload_image",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "open_video_upload",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "upload_video_chunk",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "confirm_project_media_upload",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "set_block_media",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "clear_block_media",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "update_block_media_fit",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "update_block_media_position",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "prepare_video_block",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "confirm_video_block_upload",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "preview_project",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "render_project",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "get_job",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "cancel_job",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "list_artifacts",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "get_render_frames",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "get_artifact_download_url",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "get_local_image_info",
+      "audience": "user",
+      "availability": "desktop_local",
+      "read_only": true
+    },
+    {
+      "name": "upload_local_image",
+      "audience": "user",
+      "availability": "desktop_local",
+      "read_only": false
+    },
+    {
+      "name": "get_local_video_info",
+      "audience": "user",
+      "availability": "desktop_local",
+      "read_only": true
+    },
+    {
+      "name": "upload_local_video",
+      "audience": "user",
+      "availability": "desktop_local",
+      "read_only": false
+    }
+  ]
+}

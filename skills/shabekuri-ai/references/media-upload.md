@@ -8,11 +8,13 @@
 
 | 状況 | 画像 | 動画 |
 |---|---|---|
-| ローカルの proxy でつなぎ、アップロード用フォルダーがある（Claude Desktop・Claude Code） | `get_local_image_info` → prepare → `upload_local_image` | `get_local_video_info` → prepare → `upload_local_video` |
+| ツール一覧に `get_local_image_info`・`get_local_video_info` が出ている（ローカルの proxy でつなぎ、アップロード用フォルダーを設定した環境） | `get_local_image_info` → prepare → `upload_local_image` | `get_local_video_info` → prepare → `upload_local_video` |
 | MCP Apps 対応のアプリで、利用者が会話の中でファイルを選ぶ | `open_image_upload`（引数なし）→ prepare → `open_image_upload(upload_id)` | `open_video_upload`（引数なし）→ prepare → `open_video_upload(upload_id, expected_sha256)` |
 | 上のどちらも無い（ChatGPT・claude.ai のコネクタなど）で、ファイルの中身を読める | prepare → `upload_image`（Base64） | prepare → `upload_video_chunk`（分割） |
 
 どれも使えないときは、利用者に Web の画面から素材を登録してもらう。
+
+ローカル用のツールが一覧に無い環境で、proxy の導入やフォルダーの設定を利用者に勧めない。その環境で使える送り方を選ぶ。
 
 ## 送れるファイル
 

@@ -132,7 +132,7 @@ license: MIT
 
 ### Step 3：テンプレートを作る（カットごとに 1 つ）
 
-`shabekuri-ai` スキルの [template-management.md](../shabekuri-ai/references/template-management.md) の手順で作る（`prepare_template_create` → 送信 → `confirm_template_upload`）。
+`shabekuri-ai` スキルの [template-management.md](../shabekuri-ai/references/template-management.md) の手順で作る（`prepare_template_create` → 送信 → `confirm_template_upload`）。**背景・サムネイルの upload ID をすべて送り、`confirm_template_upload` で確定するまでが 1 つ分。** 確定しないと背景が読めず、プロジェクトが「プロジェクト準備中」のままになる。全テンプレートの確定を `get_manageable_template` で確かめてから Step 4 に進む。
 
 Step 1 で「既存のテンプレートで作る」を選んだときは、Step 2 と Step 3 を飛ばす。Step 4 では、選んだ既存のテンプレートの ID を使う。
 

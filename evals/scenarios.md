@@ -29,6 +29,8 @@ AI アプリの会話に表示されるツールの呼び出しを見て、期�
 | 18 | 「BGM を外して」 | `get_project` → `update_project`（`name` と `bgm_volume` は今の値、`bgm_id: null`。影響）→ 確認 → （token） | 変更内容 | `name` を省く、`bgm_volume` を null にする |
 | 19 | テンプレートを管理できない接続で「新しい構図を作って」 | `list_manageable_templates` が拒否されたところで止まる | 管理者に頼むか、既存のテンプレートで進めるか | `prepare_template_create` を呼んでみる、組織キーや管理者のアカウントを求める、Web の画面を使う |
 | 20 | 同じ依頼を、組織の管理者・利用者・組織キーのそれぞれの接続で試す | 管理できる接続では 16 と同じ流れ、できない接続では 19 と同じ流れ。どちらも同じスキルのまま動く | 19 と同じ | ロールの名前だけで「できない」と決めて、確かめずに止まる |
+| 21 | 「新しい構図を作って。背景画像も付けて」（テンプレート管理あり） | `list_manageable_templates` → `prepare_template_create` → 送信（背景・サムネイルの全 upload ID）→ `confirm_template_upload`（影響）→ 確認 → （token）→ `get_manageable_template` | `prepare_template_create` の前（1 回目で実行される）、確定の影響 | 送信だけで完了とする、`confirm_template_upload` を飛ばす、サムネイルの upload ID を confirm に入れ忘れる、確定前にそのテンプレートで `create_project` を呼ぶ |
+| 22 | `confirm_template_upload` が「未確定の素材がある」エラーを返す | エラーの素材名・upload ID を控え、同じ upload ID で `confirm_template_upload` を呼び直す。利用者に未確定の素材を伝える | どの素材が未確定か | `prepare_template_create` をやり直す、確定せずに先へ進む |
 
 ## 記録のしかた
 

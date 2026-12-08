@@ -1,8 +1,14 @@
 {
-  "source": "しゃべくりAI 顧客用 MCP の公開ツールと、ローカル proxy 接続でだけ使える送信ツール",
+  "source": "しゃべくりAI 顧客用 MCP（dle-inc/ShabekuriAI の develop、user 向け 57 ツール）。availability が desktop_local のツールは MCP には出ず、ローカル proxy 接続でだけ使える送信ツール",
   "tools": [
     {
       "name": "get_creation_readiness",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": true
+    },
+    {
+      "name": "get_token_balance",
       "audience": "user",
       "availability": "remote",
       "read_only": true
@@ -158,6 +164,12 @@
       "read_only": false
     },
     {
+      "name": "characterize_block",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
       "name": "update_speech",
       "audience": "user",
       "availability": "remote",
@@ -195,6 +207,18 @@
     },
     {
       "name": "delete_blocks",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "preview_block_deletion",
+      "audience": "user",
+      "availability": "remote",
+      "read_only": false
+    },
+    {
+      "name": "execute_block_deletion",
       "audience": "user",
       "availability": "remote",
       "read_only": false

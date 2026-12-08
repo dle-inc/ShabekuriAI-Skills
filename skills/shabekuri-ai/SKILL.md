@@ -15,7 +15,7 @@ license: MIT
 2. **最初に `get_creation_readiness` を呼ぶ。** 契約・キャラクター・音声・テンプレート・素材の不足が分かる。不足があれば制作を始めず、何が足りないかを利用者に伝える（契約・プランは管理画面で準備してもらう）。
 3. **ID を取り違えない。** 組織キャラクター ID（`list_characters` の組織側 ID）とマスターキャラクター ID は別物。
    - 組織キャラクター ID：`create_project`（`organization_character_id`、`character_slots`）、`create_script_blocks`、`add_block`、`update_block_speaker`、`prepare_video_block`
-   - マスターキャラクター ID：`list_character_poses`、`check_ng_words`
+   - マスターキャラクター ID：`get_character`、`list_character_poses`、`check_ng_words`。**組織キャラクター ID を渡すと `object_not_allowed` で拒否される。** 拒否されたら、`list_characters` で取ったマスター側の ID に替えて呼び直す。
    - Web で作ったプロジェクトは、編集画面の URL `/client/projects/{id}` の数字が ID。
 4. **schema に `idempotency_key` があるツールでは、毎回付ける。** 新しい操作には新しいキー、同じ操作の再送には同じキーと同じ入力を使う。`idempotency_key` が無いツール（`cancel_job`、`upload_image` などの送信ツール）には付けない（余計な引数は拒否される）。詳しくは [references/safety-and-retry.md](references/safety-and-retry.md)。
 5. **失敗や「結果不明」を自動でやり直さない。** `get_job` で状態と残っている ID を確かめ、利用者に報告してから、指示を受けて必要な箇所だけ直す。プロジェクトを作り直したり、音声生成・出力を繰り返したりしない（課金が重なる）。

@@ -17,9 +17,9 @@ license: MIT
    - 組織キャラクター ID：`create_project`（`organization_character_id`、`character_slots`）、`create_script_blocks`、`add_block`、`update_block_speaker`、`prepare_video_block`
    - マスターキャラクター ID：`get_character`、`list_character_poses`、`check_ng_words`。**組織キャラクター ID を渡すと `object_not_allowed` で拒否される。** 拒否されたら、`list_characters` で取ったマスター側の ID に替えて呼び直す。
    - Web で作ったプロジェクトは、編集画面の URL `/client/projects/{id}` の数字が ID。
-4. **schema に `idempotency_key` があるツールでは、毎回付ける。** 新しい操作には新しいキー、同じ操作の再送には同じキーと同じ入力を使う。`idempotency_key` が無いツール（`cancel_job`、`upload_image` などの送信ツール）には付けない（余計な引数は拒否される）。詳しくは [references/safety-and-retry.md](references/safety-and-retry.md)。
+4. **schema に `idempotency_key` があるツールでは、毎回付ける。** 新しい操作には新しいキー、同じ操作の再送には同じキーと同じ入力を使う（確認トークン付きの実行は新しい操作ではなく、影響確認と同じキーを使う）。`idempotency_key` が無いツール（`cancel_job`、`upload_image` などの送信ツール）には付けない（余計な引数は拒否される）。詳しくは [references/safety-and-retry.md](references/safety-and-retry.md)。
 5. **失敗や「結果不明」を自動でやり直さない。** `get_job` で状態と残っている ID を確かめ、利用者に報告してから、指示を受けて必要な箇所だけ直す。プロジェクトを作り直したり、音声生成・出力を繰り返したりしない（課金が重なる）。
-6. **schema に `confirmation_token` があるツールは 2 段階で呼ぶ。** token を付けない 1 回目では何も変わらず、影響と `confirmation_token` が返る。影響を利用者に見せて了承をもらってから、同じキー・同じ入力に token を付けて呼び直す。token の期限は 15 分。
+6. **schema に `confirmation_token` があるツールは 2 段階で呼ぶ。** 新しいキーで token を付けずに呼ぶ 1 回目では何も変わらず、影響と `confirmation_token` が返る。影響を利用者に見せて了承をもらってから、**同じキー・同じ入力**に token を付けて呼び直す。token は 15 分以内に 1 回だけ使える。**変更は 1 件ずつ「影響確認 → 承認 → 実行」を最後まで済ませてから次へ進む**（まとめて影響確認すると、2 件目以降は `confirmation_changed_review_required` になる）。期限切れや `confirmation_changed_review_required` のあとは、`get_project` で今の状態を読み、**新しいキーで**影響確認からやり直す（同じキーでは失敗が続く）。
 7. **公開範囲・シリーズ・承認の条件を、制作の都合で勝手に変えない。**
 
 ## 確認のしかたはツールで 2 種類ある

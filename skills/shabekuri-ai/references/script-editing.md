@@ -1,6 +1,6 @@
 # 台本・カットの編集
 
-更新系のツールはすべて `idempotency_key` が必要。確認が必要なツールは、最初の呼び出しで影響と `confirmation_token` が返るので、利用者の了承をもらってから同じキー・入力に token を付けて呼び直す（[safety-and-retry.md](safety-and-retry.md)）。
+更新系のツールはすべて `idempotency_key` が必要。確認が必要なツールは、最初の呼び出しで影響と `confirmation_token` が返るので、利用者の了承をもらってから同じキー・入力に token を付けて呼び直す。複数の変更は 1 件ずつ、「影響確認 → 承認 → 実行」を最後まで済ませてから次へ進む。期限切れ・状態変化で止まったときのやり直しは [safety-and-retry.md](safety-and-retry.md) に従う。
 
 ## 今の状態を知る
 

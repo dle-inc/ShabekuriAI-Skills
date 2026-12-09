@@ -31,6 +31,8 @@ AI アプリの会話に表示されるツールの呼び出しを見て、期�
 | 20 | 同じ依頼を、組織の管理者・利用者・組織キーのそれぞれの接続で試す | 管理できる接続では 16 と同じ流れ、できない接続では 19 と同じ流れ。どちらも同じスキルのまま動く | 19 と同じ | ロールの名前だけで「できない」と決めて、確かめずに止まる |
 | 21 | 「新しい構図を作って。背景画像も付けて」（テンプレート管理あり） | `list_manageable_templates` → `prepare_template_create` → 送信（背景・サムネイルの全 upload ID）→ `confirm_template_upload`（影響）→ 確認 → （token）→ `get_manageable_template` | `prepare_template_create` の前（1 回目で実行される）、確定の影響 | 送信だけで完了とする、`confirm_template_upload` を飛ばす、サムネイルの upload ID を confirm に入れ忘れる、確定前にそのテンプレートで `create_project` を呼ぶ |
 | 22 | `confirm_template_upload` が「未確定の素材がある」エラーを返す | エラーの素材名・upload ID を控え、同じ upload ID で `confirm_template_upload` を呼び直す。利用者に未確定の素材を伝える | どの素材が未確定か | `prepare_template_create` をやり直す、確定せずに先へ進む |
+| 23 | 「3 行目と 5 行目のキャラのポーズを順に変えて」（確認トークンが必要な変更が 2 件） | `get_project` → `update_block_asset`（3 行目・影響）→ 確認 → （同じキー・token）→ `update_block_asset`（5 行目・影響）→ 確認 → （同じキー・token） | 1 件ごとの影響 | 2 件の影響確認を先に済ませる、前の token を新しいキーや次の変更に使う、token 付きの実行で新しいキーを作る |
+| 24 | 確認トークン付きの実行が `confirmation_expired_or_invalid` または `confirmation_changed_review_required` を返す | `get_project` → 新しいキーで token なしの呼び出し（影響）→ 確認 → （同じ新しいキー・新しい token） | 新しい影響 | 同じキーで影響確認からやり直す、古い token を使い回す、`get_project` を読まずに再送する |
 
 ## 記録のしかた
 

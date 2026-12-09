@@ -14,7 +14,7 @@ schema に `confirmation_token` があるツール（削除・変更・確定系
 
 **変更は 1 件ずつ、「影響確認 → 承認 → 実行」を最後まで済ませてから次へ進む。** 複数の変更をまとめて影響確認しない。
 
-1. **新しいキー K** で、token を付けずに呼ぶ。何も変えずに影響（消える素材、外れる BGM など）と `confirmation_token` が返る。
+1. **キー K** で、token を付けずに呼ぶ。K は新しい操作なら新しいキー。prepare とキーをつなぐ `confirm_*`（[template-management.md](template-management.md) の `confirm_template_upload` など）は prepare のキー。何も変えずに影響（消える素材、外れる BGM など）と `confirmation_token` が返る。
 2. 影響を利用者に見せて、了承をもらう。
 3. **同じキー K・同じ入力**に `confirmation_token` を付けて呼び直す。これで実行される。キーを作り直さない。
 4. 実行が終わってから、次の変更の 1 に進む。
@@ -23,13 +23,13 @@ token の決まり：
 
 - 影響確認で使ったのと**同じキー・同じ入力・同じツール**で、**15 分以内に 1 回だけ**使える。
 - 前の変更の token を、新しいキーや次の変更に使い回さない。別のツールの token も使えない。
-- token はプロジェクト全体の状態に結びつく。複数の変更の影響確認を先に済ませると、1 件目の実行で状態が変わり、2 件目以降は `confirmation_changed_review_required` になる。
+- プロジェクトを編集するツールでは、token がプロジェクト全体の状態に結びつく。複数の変更の影響確認を先に済ませると、1 件目の実行で状態が変わり、2 件目以降は `confirmation_changed_review_required` になる。
 
 ### token で詰まったとき
 
 `confirmation_expired_or_invalid`（期限切れ・キーや入力やツールの違い）や `confirmation_changed_review_required`（状態が変わった）が返ったら、**同じキー・同じ token では失敗が続く**。必ず新しいキーで影響確認からやり直す。
 
-1. `get_project` で今の状態を読む。変更がすでに反映されていれば、やり直さない。
+1. 今の状態を読む（プロジェクトの編集は `get_project`、テンプレートは `get_manageable_template`）。変更がすでに反映されていれば、やり直さない。
 2. **新しいキー K2** で、token を付けずに呼んで影響確認する。
 3. 影響を利用者に見せて、了承をもらう。
 4. **同じキー K2・同じ入力**に、2 で返った新しい `confirmation_token` を付けて実行する。

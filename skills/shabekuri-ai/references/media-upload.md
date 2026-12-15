@@ -10,7 +10,7 @@
 |---|---|---|
 | ツール一覧に `get_local_image_info`・`get_local_video_info` が出ている（ローカルの proxy でつなぎ、アップロード用フォルダーを設定した環境） | `get_local_image_info` → prepare → `upload_local_image` | `get_local_video_info` → prepare → `upload_local_video` |
 | MCP Apps 対応のアプリで、利用者が会話の中でファイルを選ぶ | `open_image_upload`（引数なし）→ prepare → `open_image_upload(upload_id)` | `open_video_upload`（引数なし）→ prepare → `open_video_upload(upload_id, expected_sha256)` |
-| 上のどちらも無い（ChatGPT・claude.ai のコネクタなど）で、ファイルの中身を読める | prepare → `upload_image`（Base64）。署名 URL に PUT できないときも同じ | prepare → `upload_video_chunk`（分割） |
+| 上のどちらも無い（ChatGPT・claude.ai のコネクタなど）で、ファイルの中身を読める | prepare → `upload_image(upload_id, data=標準Base64)`。署名 URL（`signed_url`）に PUT できない環境も同じ | prepare → `upload_video_chunk`（分割） |
 
 どれも使えないときは、利用者に Web の画面から素材を登録してもらう。
 
@@ -18,16 +18,17 @@
 
 ## 署名 URL に PUT できないとき
 
-prepare は期限付きの署名 URL も返す。指定されたヘッダー付きで PUT しても送れるが、ChatGPT など作業環境が外のネットに出られない場合は、署名 URL（`storage.googleapis.com`）の名前解決に失敗して PUT できない。その後に confirm を呼んでも、素材が届いていないので失敗する。
+prepare は期限付きの署名 URL（`signed_url`）も返す。指定されたヘッダー付きで PUT しても送れるが、署名 URL へ PUT できない環境（ChatGPT など）では、作業環境が外のネットに出られず、署名 URL（`storage.googleapis.com`）の名前解決に失敗して PUT できない。その後に confirm を呼んでも、素材が届いていないので失敗する。
 
-**PUT できないとき、または PUT が失敗したときは、画像を `upload_image(upload_id, data)` で送る。** MCP だけで渡せる。
+**署名 URL へ PUT できない環境（ChatGPT など）では、PUT せずに `upload_image(upload_id, data=標準Base64、10 MiBまで)` で画像を送る。** MCP だけで渡せる。
 
 - `upload_id` は prepare が返したもの。prepare をやり直さず、同じ upload ID で送る（やり直すと素材が二重にできる）
-- `data` は元の画像ファイル（PNG・JPEG・WebP、10 MiB まで）の標準 Base64 文字列
+- `data` は元の画像ファイル（PNG・JPEG・WebP、10 MiB まで）を標準 Base64 にした文字列
 - プロジェクトの素材にも、自組織テンプレートの素材（`prepare_template_create`・`prepare_template_update` が返す upload ID）にも使える
-- 同じ画像は再送してよい。送ったあとは、元の confirm ツール（`confirm_project_media_upload`・`confirm_template_upload`）で確定する
+- 同じ画像は再送してよい。送ったあとは、元の confirm ツール（`confirm_project_media_upload`・`confirm_template_upload`）に全 upload ID を渡して確定する
+- テンプレートの `confirm_template_upload` が `not_uploaded`・`upload_not_ready`・`upload_verification_failed` で失敗したら、`upload_image` で画像を送ってから、**新しい冪等キー**で `confirm_template_upload` をやり直す（同じキーでは前回の失敗結果が返る）
 - 動画は `upload_image` では送れない。`upload_video_chunk`（分割）を使う
-- PUT できる環境では、これまでどおり署名 URL への PUT で送ってよい
+- PUT できる環境では、従来どおり署名 URL（`signed_url`）へ PUT できる
 
 ## 送れるファイル
 

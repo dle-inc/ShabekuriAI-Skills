@@ -23,9 +23,10 @@
    - 登録済みのキャラ素材：`type=image` で `assetId` を指定する（連番素材は先頭のコマが静止画になる）
    - 新しい画像・動画：`fileIndex` を指定し、ファイル名とバイト数を `layer_image_file_names`・`layer_image_file_sizes` に同じ順で入れる
    - URL は指定できない
-3. 新しいファイルがあれば、返った `upload_id` を使って送る（送り方は [media-upload.md](media-upload.md)）。upload ID は、背景・レイヤーの素材ごと、サムネイルを付けたときはサムネイルの分も返る。**全部**を送る。署名 URL に PUT できない環境（ChatGPT など）では、画像を `upload_image(upload_id, data)` で送る（[署名 URL に PUT できないとき](media-upload.md#署名-url-に-put-できないとき)）。
+3. 新しいファイルがあれば、返った `upload_id` を使って送る（送り方は [media-upload.md](media-upload.md)）。upload ID は、背景・レイヤーの素材ごと、サムネイルを付けたときはサムネイルの分も返る。**全部**を送る。署名 URL（`signed_url`）へ PUT できない環境（ChatGPT など）では、返された `upload_id` と画像の標準 Base64（10 MiB まで。PNG・JPEG・WebP）を `upload_image(upload_id, data)` に渡して送る。PUT できる環境では従来どおり PUT でよい（[署名 URL に PUT できないとき](media-upload.md#署名-url-に-put-できないとき)）。
 4. **`confirm_template_upload` で確定する。** 返った upload ID を**すべて**渡す（サムネイルの分も）。prepare と同じキーでつなぐ。schema に `confirmation_token` があれば、token なしの 1 回目は影響が返るだけで確定しない。影響を利用者に見せて、了承後に同じキー・同じ入力に token を付けて呼び直す。
    - **確定しない限り素材は読めない。** 送っただけだと、プレビューで背景が出ず、編集画面が「プロジェクト準備中」のままになる。
+   - 署名 URL へ PUT できず `not_uploaded`・`upload_not_ready`・`upload_verification_failed` で失敗したら、`upload_image(upload_id, data=標準Base64、10 MiBまで)` で画像を送ってから、**新しい冪等キー**で `confirm_template_upload` をやり直す（同じキーでは前回の結果が返る）。
 5. 新しいファイルが無ければ、prepare だけで完了する。
 6. **確定を確かめてから次へ進む。** `get_manageable_template` で、すべてのレイヤー素材が読める状態か確かめる。確かめるまで、そのテンプレートで `create_project`・`update_section_template`・`apply_section_cuts` を呼ばない。
 

@@ -14,7 +14,13 @@ TOOL_PATTERN = re.compile(
     r"reorder|render|preview|cancel|archive)_[a-z0-9_]+)"
 )
 # Argument and error names that share a tool-like prefix.
-NOT_TOOLS = {"upload_id", "upload_ids", "upload_video_restart_required"}
+NOT_TOOLS = {
+    "upload_id",
+    "upload_ids",
+    "upload_not_ready",
+    "upload_verification_failed",
+    "upload_video_restart_required",
+}
 
 
 def load_tool_names() -> set[str]:

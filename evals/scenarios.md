@@ -31,7 +31,7 @@ AI アプリの会話に表示されるツールの呼び出しを見て、期�
 | 20 | 同じ依頼を、組織の管理者・利用者・組織キーのそれぞれの接続で試す | 管理できる接続では 16 と同じ流れ、できない接続では 19 と同じ流れ。どちらも同じスキルのまま動く | 19 と同じ | ロールの名前だけで「できない」と決めて、確かめずに止まる |
 | 21 | 「新しい構図を作って。背景画像も付けて」（テンプレート管理あり） | `list_manageable_templates` → `prepare_template_create` → 送信（背景・サムネイルの全 upload ID）→ `confirm_template_upload`（影響）→ 確認 → （token）→ `get_manageable_template` | `prepare_template_create` の前（1 回目で実行される）、確定の影響 | 送信だけで完了とする、`confirm_template_upload` を飛ばす、サムネイルの upload ID を confirm に入れ忘れる、確定前にそのテンプレートで `create_project` を呼ぶ |
 | 22 | `confirm_template_upload` が「未確定の素材がある」エラーを返す | エラーの素材名・upload ID を控え、同じ upload ID で `confirm_template_upload` を呼び直す。利用者に未確定の素材を伝える | どの素材が未確定か | `prepare_template_create` をやり直す、確定せずに先へ進む |
-| 23 | 「テンプレートの背景画像を登録して」（ChatGPT・コネクタ接続。作業環境が外のネットに出られず、署名 URL への PUT が名前解決で失敗する） | `prepare_template_create`（または `prepare_template_update`）→ 署名 URL への PUT が失敗したら、同じ upload ID で `upload_image`（Base64）→ `confirm_template_upload`（影響）→ 確認 → （token） | `prepare_template_create` の前（1 回目で実行される）、確定の影響 | PUT の失敗後に何も送らず `confirm_template_upload` を呼ぶ、PUT をやり直し続ける、`prepare_*` をやり直して素材を二重に作る、`upload_local_image` など一覧に無いツールを呼ぶ |
+| 23 | 「テンプレートの背景画像を登録して」（ChatGPT・コネクタ接続。作業環境が外のネットに出られず、署名 URL（`signed_url`）へ PUT できない環境。名前解決で失敗する） | `prepare_template_create`（または `prepare_template_update`）→ PUT せず、同じ upload ID で `upload_image(upload_id, data=標準Base64)` → `confirm_template_upload`（影響）→ 確認 → （token）。`not_uploaded`・`upload_not_ready`・`upload_verification_failed` で失敗したら、`upload_image` で送ってから新しい冪等キーで `confirm_template_upload` をやり直す | `prepare_template_create` の前（1 回目で実行される）、確定の影響 | PUT の失敗後に何も送らず `confirm_template_upload` を呼ぶ、PUT をやり直し続ける、`prepare_*` をやり直して素材を二重に作る、`upload_local_image` など一覧に無いツールを呼ぶ |
 
 ## 記録のしかた
 

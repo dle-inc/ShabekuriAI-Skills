@@ -70,7 +70,7 @@ license: MIT
 
 ## 接続のしかたで使えるツールが変わる
 
-- **どの接続でも使える**：上の表のツール、`upload_image`（Base64 で画像を送る）、`upload_video_chunk`（動画を分割して送る）
+- **どの接続でも使える**：上の表のツール、`upload_image(upload_id, data=標準Base64、10 MiBまで)`（PNG・JPEG・WebP の画像を送る。署名 URL（`signed_url`）へ PUT できない環境（ChatGPT など）ではこちらを使う。PUT できる環境は従来どおり PUT でよい）、`upload_video_chunk`（動画を分割して送る）
 - **MCP Apps 対応のアプリ（Claude Desktop など）だけ**：`preview_project` の再生画面、`open_image_upload`・`open_video_upload` の送信フォーム
 - **ローカルの proxy でつなぎ、アップロード用フォルダーを設定した環境だけ**：`get_local_image_info`・`upload_local_image`・`get_local_video_info`・`upload_local_video`。ツール一覧に出ているときだけ使う。出ていなければ別の送り方を選び、proxy の導入を利用者に勧めない
 

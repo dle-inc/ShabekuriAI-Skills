@@ -10,9 +10,22 @@
 |---|---|---|
 | ツール一覧に `get_local_image_info`・`get_local_video_info` が出ている（ローカルの proxy でつなぎ、アップロード用フォルダーを設定した環境） | `get_local_image_info` → prepare → `upload_local_image` | `get_local_video_info` → prepare → `upload_local_video` |
 | MCP Apps 対応のアプリで、利用者が会話の中でファイルを選ぶ | `open_image_upload`（引数なし）→ prepare → `open_image_upload(upload_id)` | `open_video_upload`（引数なし）→ prepare → `open_video_upload(upload_id, expected_sha256)` |
-| 上のどちらも無い（ChatGPT・claude.ai のコネクタなど）で、ファイルの中身を読める | prepare → `upload_image`（Base64） | prepare → `upload_video_chunk`（分割） |
+| 上のどちらも無い（ChatGPT・claude.ai のコネクタなど）で、ファイルの中身を読める | prepare → `upload_image`（Base64）。署名 URL に PUT できないときも同じ | prepare → `upload_video_chunk`（分割） |
 
 どれも使えないときは、利用者に Web の画面から素材を登録してもらう。
+
+## 署名 URL に PUT できないとき
+
+prepare は期限付きの署名 URL も返す。指定されたヘッダー付きで PUT しても送れるが、ChatGPT など作業環境が外のネットに出られない場合は、署名 URL（`storage.googleapis.com`）の名前解決に失敗して PUT できない。その後に confirm を呼んでも、素材が届いていないので失敗する。
+
+**PUT できないとき、または PUT が失敗したときは、画像を `upload_image(upload_id, data)` で送る。** MCP だけで渡せる。
+
+- `upload_id` は prepare が返したもの。prepare をやり直さず、同じ upload ID で送る（やり直すと素材が二重にできる）
+- `data` は元の画像ファイル（PNG・JPEG・WebP、10 MiB まで）の標準 Base64 文字列
+- プロジェクトの素材にも、自組織テンプレートの素材（`prepare_template_create`・`prepare_template_update` が返す upload ID）にも使える
+- 同じ画像は再送してよい。送ったあとは、元の confirm ツール（`confirm_project_media_upload`・`confirm_template_upload`）で確定する
+- 動画は `upload_image` では送れない。`upload_video_chunk`（分割）を使う
+- PUT できる環境では、これまでどおり署名 URL への PUT で送ってよい
 
 ローカル用のツールが一覧に無い環境で、proxy の導入やフォルダーの設定を利用者に勧めない。その環境で使える送り方を選ぶ。
 

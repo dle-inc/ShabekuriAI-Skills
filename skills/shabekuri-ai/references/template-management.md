@@ -23,7 +23,7 @@
    - 登録済みのキャラ素材：`type=image` で `assetId` を指定する（連番素材は先頭のコマが静止画になる）
    - 新しい画像・動画：`fileIndex` を指定し、ファイル名とバイト数を `layer_image_file_names`・`layer_image_file_sizes` に同じ順で入れる
    - URL は指定できない
-3. 新しいファイルがあれば、返った `upload_id` を使って送る（送り方は [media-upload.md](media-upload.md)）。upload ID は、背景・レイヤーの素材ごと、サムネイルを付けたときはサムネイルの分も返る。**全部**を送る。
+3. 新しいファイルがあれば、返った `upload_id` を使って送る（送り方は [media-upload.md](media-upload.md)）。upload ID は、背景・レイヤーの素材ごと、サムネイルを付けたときはサムネイルの分も返る。**全部**を送る。署名 URL に PUT できない環境（ChatGPT など）では、画像を `upload_image(upload_id, data)` で送る（[署名 URL に PUT できないとき](media-upload.md#署名-url-に-put-できないとき)）。
 4. **`confirm_template_upload` で確定する。** 返った upload ID を**すべて**渡す（サムネイルの分も）。prepare と同じキーでつなぐ。schema に `confirmation_token` があれば、token なしの 1 回目は影響が返るだけで確定しない。影響を利用者に見せて、了承後に同じキー・同じ入力に token を付けて呼び直す。
    - **確定しない限り素材は読めない。** 送っただけだと、プレビューで背景が出ず、編集画面が「プロジェクト準備中」のままになる。
 5. 新しいファイルが無ければ、prepare だけで完了する。

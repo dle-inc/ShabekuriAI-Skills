@@ -19,15 +19,16 @@
 ## 作る
 
 1. `prepare_template_create` に canvas・字幕・レイヤーを渡す。作ったテンプレートは自組織用・非公開になる。
-2. レイヤーの素材の指定：
+2. キャラの位置（`characterPositions`）の `isMirror` は、映るキャラ全員が画面の中央を向くように決める（[character-facing.md](character-facing.md)）。
+3. レイヤーの素材の指定：
    - 登録済みのキャラ素材：`type=image` で `assetId` を指定する（連番素材は先頭のコマが静止画になる）
    - 新しい画像・動画：`fileIndex` を指定し、ファイル名とバイト数を `layer_image_file_names`・`layer_image_file_sizes` に同じ順で入れる
    - URL は指定できない
-3. 新しいファイルがあれば、返った `upload_id` を使って送る（送り方は [media-upload.md](media-upload.md)）。upload ID は、背景・レイヤーの素材ごと、サムネイルを付けたときはサムネイルの分も返る。**全部**を送る。
-4. **`confirm_template_upload` で確定する。** 返った upload ID を**すべて**渡す（サムネイルの分も）。prepare と同じキーでつなぐ。schema に `confirmation_token` があれば、token なしの 1 回目は影響が返るだけで確定しない。影響を利用者に見せて、了承後に同じキー・同じ入力に token を付けて呼び直す。
+4. 新しいファイルがあれば、返った `upload_id` を使って送る（送り方は [media-upload.md](media-upload.md)）。upload ID は、背景・レイヤーの素材ごと、サムネイルを付けたときはサムネイルの分も返る。**全部**を送る。
+5. **`confirm_template_upload` で確定する。** 返った upload ID を**すべて**渡す（サムネイルの分も）。prepare と同じキーでつなぐ。schema に `confirmation_token` があれば、token なしの 1 回目は影響が返るだけで確定しない。影響を利用者に見せて、了承後に同じキー・同じ入力に token を付けて呼び直す。
    - **確定しない限り素材は読めない。** 送っただけだと、プレビューで背景が出ず、編集画面が「プロジェクト準備中」のままになる。
-5. 新しいファイルが無ければ、prepare だけで完了する。
-6. **確定を確かめてから次へ進む。** `get_manageable_template` で、すべてのレイヤー素材が読める状態か確かめる。確かめるまで、そのテンプレートで `create_project`・`update_section_template`・`apply_section_cuts` を呼ばない。
+6. 新しいファイルが無ければ、prepare だけで完了する。
+7. **確定を確かめてから次へ進む。** `get_manageable_template` で、すべてのレイヤー素材が読める状態か確かめる。確かめるまで、そのテンプレートで `create_project`・`update_section_template`・`apply_section_cuts` を呼ばない。
 
 ## 直す
 
@@ -39,7 +40,7 @@
 3. 同じレイヤー `id` で `assetId`・`fileIndex` を省くと、保存済みの素材をそのまま使う。素材の URL を入れ直す必要はない。
 4. 素材を最新版にしたいときは、`assetId` を明示して選び直す。
 5. 使用中のテンプレートは変えられない項目がある。返ってきた影響を利用者に見せてから確定する。
-6. 新しいファイルがあれば、送って `confirm_template_upload` で確定する（上の「作る」の 3〜4 と同じ。upload ID はすべて渡し、token の 2 段階も同じ）。確定したら `get_manageable_template` で確かめる。
+6. 新しいファイルがあれば、送って `confirm_template_upload` で確定する（上の「作る」の 4〜5 と同じ。upload ID はすべて渡し、token の 2 段階も同じ）。確定したら `get_manageable_template` で確かめる。
 
 ## 確定がエラーになったとき・素材が読めないとき
 

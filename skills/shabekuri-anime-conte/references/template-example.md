@@ -12,7 +12,7 @@
     "standard": {
       "characterPositions": [
         {"slot": 1, "position": {"x": -3.2, "y": -0.52, "scale": 0.3}, "isMirror": true},
-        {"slot": 2, "position": {"x": 0.2, "y": -1.02, "scale": 0.52}, "isMirror": true}
+        {"slot": 2, "position": {"x": 0.2, "y": -1.02, "scale": 0.52}, "isMirror": false}
       ],
       "subtitlePosition": {"x": 0, "y": -0.45, "scale": 1.15},
       "layerImagePositions": {"9b1c2f0e-4d7a-4c4e-9a43-2f1d0c6e8b11": {"x": -0.84, "y": 0.19, "scale": 1.9}}
@@ -28,6 +28,7 @@
 }
 ```
 
+- `isMirror` は、元の絵が左向きのキャラの値。元の絵が右向きのキャラは、画面内の slot 2（右に立つ）を `true` にする（[layout.md](layout.md) の「キャラの向き」）。slot 1 は画面の外なので、どちらでもよい。
 - レイヤーの `id` は毎回新しい UUID にする。`layerImagePositions` のキーは `layerImages` の `id`。
 - `fileIndex` は `layer_image_file_names`・`layer_image_file_sizes` の何番目のファイルかを表す。
 - ファイル名とバイト数は、実際に送るファイルと合わせる。
